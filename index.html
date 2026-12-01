@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3f">
+  <meta name="description" content="Démonstrateur de diagnostic de maturité et roadmap Maintenance 4.0 pour le convoyeur AT02 – OCP Jorf Lasfar.">
+  <title>Maintenance 4.0 · Convoyeur AT02</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#accueil" aria-label="Maintenance 4.0, accueil">
+        <span class="brand-mark" aria-hidden="true">M<span>4</span></span>
+        <span class="brand-copy"><strong>Maintenance 4.0</strong><small>Démonstrateur AT02</small></span>
+      </a>
+      <div class="side-label">ESPACE PROJET</div>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="nav-link active" href="#accueil" data-view="accueil"><span class="nav-icon">⌂</span>Accueil</a>
+        <a class="nav-link" href="#dashboard" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard maintenance</a>
+        <a class="nav-link" href="#simulateur" data-view="simulateur"><span class="nav-icon">◈</span>Simulateur économique</a>
+        <a class="nav-link" href="#decision" data-view="decision"><span class="nav-icon">⌘</span>Aide à la décision</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-project">
+          <span class="status-dot"></span>
+          <div><strong>Cas industriel</strong><small>Convoyeur AT02 · JFC II</small></div>
+        </div>
+        <p>Les données simulées sont signalées dans chaque vue.</p>
+        <span class="version-tag">ÉDITION DE DÉMONSTRATION</span>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>Projet</span><span class="crumb-separator">/</span><strong id="current-page">Accueil</strong></div>
+        <div class="topbar-right"><span class="topbar-chip"><span class="status-dot"></span>Mode démonstrateur</span><span class="avatar" aria-label="Groupe 10">G10</span></div>
+      </header>
+
+      <main id="main-content">
+        <section class="view active" id="view-accueil" aria-labelledby="home-title">
+          <div class="page-heading hero-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>GROUPE 10 · ENSAM MEKNÈS</div>
+              <h1 id="home-title">Transformer la maintenance,<br><span>pas à pas.</span></h1>
+              <p class="lead">Diagnostic de maturité et roadmap intégrée de transformation Maintenance 4.0 pour le convoyeur AT02, site JFC II – OCP Jorf Lasfar.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="hero-core"><span>AT</span><strong>02</strong></div>
+              <span class="orbit-node node-a">DATA</span><span class="orbit-node node-b">KPI</span><span class="orbit-node node-c">4.0</span>
+            </div>
+          </div>
+
+          <div class="notice notice-document">
+            <span class="notice-icon">i</span>
+            <div><strong>Provenance des informations AT02</strong><p>Les sources complémentaires rapportent des KPI et événements du convoyeur en 2022, avec une limite de non-exhaustivité. Les mesures sont reprises comme données documentaires; elles ne sont pas recalculées ni présentées comme validation experte OCP.</p></div>
+          </div>
+
+          <div class="home-grid">
+            <article class="card context-card">
+              <div class="section-kicker">LE PROJET</div>
+              <h2>Un cas réel. Une transformation réaliste.</h2>
+              <p>Construire une proposition progressive, adaptée à la maturité du site et soutenue par une justification économique traçable.</p>
+              <div class="source-row"><span class="source-badge doc-badge">Document fourni</span><span>Cahier des charges · Maintenance 4.0 · Groupe 10</span></div>
+            </article>
+            <article class="card objective-card">
+              <div class="section-kicker">OBJECTIF DE LA DÉMONSTRATION</div>
+              <h2>Rendre la décision manipulable.</h2>
+              <p>Positionner le cas, modifier une contrainte budgétaire ou organisationnelle et observer l’évolution des priorités de la roadmap.</p>
+              <a class="text-link" href="#decision" data-view="decision">Explorer l’aide à la décision <span>→</span></a>
+            </article>
+          </div>
+
+          <div class="section-title-row">
+            <div><div class="section-kicker">CHAÎNE DE CONCEPTION</div><h2>Du diagnostic à la transformation</h2></div>
+            <span class="muted-caption">Cadre demandé dans le document</span>
+          </div>
+          <div class="process-chain">
+            <div class="process-step"><span>01</span><strong>Diagnostic<br>industriel</strong></div><i>→</i>
+            <div class="process-step"><span>02</span><strong>Matrice de<br>maturité</strong></div><i>→</i>
+            <div class="process-step"><span>03</span><strong>Valeur et<br>état cible</strong></div><i>→</i>
+            <div class="process-step"><span>04</span><strong>Roadmap<br>18 à 36 mois</strong></div>
+          </div>
+
+          <div class="section-title-row compact-row">
+            <div><div class="section-kicker">SOURCES &amp; NIVEAU DE CERTITUDE</div><h2>Ce que nous savons — et ce qu’il reste à valider</h2></div>
+          </div>
+          <div class="evidence-grid">
+            <article class="evidence-card evidence-confirmed"><span class="evidence-label"><span class="label-dot"></span>DONNÉES DOCUMENTAIRES</span><h3>Étude et historique AT02</h3><p>KPI rapportés, 9 événements 2022 totalisant 19,25 h, modes de défaillance et maturité estimée par dimension.</p><small>Rapport AT02 intégré et classeur Pareto/diagnostic fournis; couverture non exhaustive.</small></article>
+            <article class="evidence-card evidence-pending"><span class="evidence-label"><span class="label-dot"></span>ENCADRANTE · À CONFIRMER</span><h3>Validation des constats</h3><p>Aucune validation indépendante de l’encadrante n’est identifiée dans les éléments transmis.</p><small>Les niveaux de maturité et résultats AHP restent des évaluations exploratoires du binôme.</small></article>
+            <article class="evidence-card evidence-simulation"><span class="evidence-label"><span class="label-dot"></span>HYPOTHÈSES DE SIMULATION</span><h3>Scénarios et lots</h3><p>Le modèle financier fournit des hypothèses modifiables. Les noms, durées et dépendances des lots sont à confirmer.</p><small>Les résultats calculés ne constituent pas une estimation validée des gains d’AT02.</small></article>
+          </div>
+          <div class="brief-summary">
+            <article class="brief-summary-main"><div class="section-kicker">PROBLÉMATIQUE DU MINI-PROJET</div><h2>Comment construire une transformation Maintenance 4.0 réaliste, adaptée à la maturité du site et soutenue par une justification économique ?</h2><p>Le dossier intégré relie diagnostic industriel, maturité actuelle et cible, faisabilité économique et déploiement progressif; le cas doit s’appuyer sur un site réel dont actifs, pratiques et capacités numériques sont documentables.</p></article>
+            <article class="brief-summary-side"><div class="section-kicker">PREUVES ATTENDUES</div><p><b>Maturité :</b> critères observables, preuves et écarts par dimension.</p><p><b>Cible :</b> solution cohérente avec besoins et capacités.</p><p><b>Économie :</b> CAPEX, OPEX, gains, ROI et payback par lot.</p><p><b>Roadmap :</b> actions ordonnées, jalons, responsables et KPI.</p></article>
+          </div>
+          <div class="brief-meta-row">
+            <span>Rendus : dossier intégré, dossier technique (sources, hypothèses, méthode, choix, limites, notice), démonstrateur éditable avec exemples; support oral de 8 à 10 diapositives.</span>
+            <span>Présentation : contexte 3 min · méthode 5 min · produit 8 min · démonstration 7 min · décision 4 min · discussion 3 min. Outils tableur/cartographie; Python non obligatoire.</span>
+          </div>
+          <div class="home-footer-note">Critères d’évaluation : cas et sources 20 % · conception 30 % · démonstration 30 % · décision 20 %.</div>
+          <div class="home-footer-note">Sources AT02 transmises : Rapport_AT02_version_integree_complete_20261201.docx; Modele_economique_AT02_par_lot_20261201.xlsx; Classeur_PFE_JFC_II_AT02_Pareto_Diagnostic (2).xlsx; Classeur_AHP_Maintenance_4_0_AT02.xlsx. Le pipeline NASA IMS du dépôt est un projet distinct et ses résultats ne sont pas utilisés ici.</div>
+        </section>
+
+        <section class="view" id="view-dashboard" aria-labelledby="dashboard-title">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>DIAGNOSTIC · INDICATEURS</div><h1 id="dashboard-title">Dashboard maintenance</h1><p class="lead">Vue des indicateurs de fiabilité et des pertes du convoyeur AT02.</p></div>
+            <span class="source-badge doc-badge">Données 2022 · couverture partielle</span>
+          </div>
+          <div class="notice notice-pending"><span class="notice-icon">!</span><div><strong>Indicateurs documentaires repris sans recalcul</strong><p>Le rapport et le classeur documentent des KPI et neuf événements de 2022, mais signalent une couverture non exhaustive. Les sources opérationnelles et la période de calcul restent à valider avec l’étude AT02 et l’encadrante.</p></div></div>
+          <div class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-top"><span>MTBF</span><span class="kpi-symbol">↗</span></div><strong>808,5289 h</strong><small>Temps moyen entre défaillances</small><span class="kpi-foot">Valeur documentaire · non recalculée</span></article>
+            <article class="kpi-card"><div class="kpi-top"><span>MTTR</span><span class="kpi-symbol">◷</span></div><strong>2,1378 h</strong><small>Temps moyen de réparation</small><span class="kpi-foot">Valeur documentaire · non recalculée</span></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Disponibilité</span><span class="kpi-symbol">◉</span></div><strong>99,736 %</strong><small>Disponibilité rapportée</small><span class="kpi-foot">Période/source selon le rapport AT02</span></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Arrêts 2022</span><span class="kpi-symbol">Ⅱ</span></div><strong>9 événements</strong><small>19,25 h cumulées rapportées</small><span class="kpi-foot">Historique explicitement non exhaustif</span></article>
+            <article class="kpi-card"><div class="kpi-top"><span>TRG panne</span><span class="kpi-symbol">◌</span></div><strong>0,26 %</strong><small>Indicateur tel que rapporté</small><span class="kpi-foot">Valeur documentaire · non recalculée</span></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="card chart-card">
+              <div class="card-heading"><div><div class="section-kicker">ANALYSE DES PERTES · HEURES D’ARRÊT</div><h2>Pareto des défaillances</h2></div><span class="tag tag-pending">2022 · non exhaustif</span></div>
+              <div id="pareto-chart" class="pareto-chart" aria-label="Pareto documenté des défaillances, en heures d'arrêt"></div>
+              <div class="chart-footnote"><strong>19,25 h</strong> documentées au total; les cinq premiers modes représentent <strong>15,87 h (82,44 %)</strong>. Source : Classeur_PFE_JFC_II_AT02_Pareto_Diagnostic (2).xlsx. La période 2022 est signalée comme non exhaustive.</div>
+            </article>
+            <article class="card maturity-card">
+              <div class="section-kicker">MATURITÉ ACTUELLE</div><h2>Estimation exploratoire</h2>
+              <p>Évaluation du binôme rapportée dans le dossier, sur une échelle de 1 à 5. Ce n’est pas un avis expert OCP.</p>
+              <div id="maturity-list" class="maturity-list"></div>
+              <span class="source-badge pending-badge">Cibles : à confirmer · preuves à consolider</span>
+            </article>
+          </div>
+          <article class="card amdec-note">
+            <div class="section-kicker">ANALYSE DES RISQUES</div><h2>AMDEC mentionnée dans le rapport AT02</h2>
+            <p>Le rapport intégré comporte une analyse AMDEC. Les lignes détaillées, cotations, criticités et actions de traitement doivent être reprises et validées depuis la source avant de présenter une hiérarchie des risques; aucune cotation n’est reconstituée ici.</p>
+            <span class="source-badge pending-badge">Détail à consolider · pas de score inventé</span>
+          </article>
+        </section>
+
+        <section class="view" id="view-simulateur" aria-labelledby="sim-title">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>SCÉNARIOS · MODÈLE FINANCIER</div><h1 id="sim-title">Simulateur économique</h1><p class="lead">Ajustez les paramètres des lots et comparez leur valeur sur l’horizon retenu.</p></div>
+            <span class="source-badge sim-badge">Hypothèses de simulation · modifiables</span>
+          </div>
+          <div class="notice notice-simulation"><span class="notice-icon">≈</span><div><strong>Hypothèses de simulation · modèle économique fourni</strong><p>CAPEX, heures évitées, coût horaire, OPEX, horizon et taux sont des hypothèses modifiables issues du classeur économique. Elles ne sont pas des gains validés pour AT02.</p></div></div>
+          <div class="sim-layout">
+            <div class="sim-main">
+              <div class="section-title-row sim-title-row"><div><div class="section-kicker">PORTEFEUILLE DE TRANSFORMATION</div><h2>Configurez les lots</h2></div><span class="muted-caption">Montants en MAD · valeurs de démonstration</span></div>
+              <div class="lot-grid" id="economic-lots"></div>
+            </div>
+            <aside class="card assumptions-panel">
+              <div class="section-kicker">PARAMÈTRES GLOBAUX</div><h2>Hypothèses financières</h2>
+              <div class="field-stack">
+                <label for="horizon-years">Horizon d’évaluation <span class="field-unit">années</span></label><div class="input-wrap"><input id="horizon-years" type="number" min="1" max="10" step="1" value="5"><span>ans</span></div>
+                <label for="discount-rate">Taux d’actualisation <span class="field-unit">par an</span></label><div class="input-wrap"><input id="discount-rate" type="number" min="0" max="100" step="0.5" value="8"><span>%</span></div>
+              </div>
+              <div class="assumption-warning"><span>◆</span><p><strong>Hypothèse de simulation</strong><br>Horizon et taux éditables. À valider avec les règles financières du projet.</p></div>
+              <div class="formula-note"><strong>Conventions de calcul</strong><p>Gain annuel = heures d’arrêt évitées × coût horaire.<br>Gain net annuel = gain annuel − OPEX.<br>ROI net annuel = gain net annuel / CAPEX.<br>VAN = −CAPEX + somme des gains nets actualisés.</p><p>Payback = CAPEX / gain net annuel; il est indiqué non atteint si l’horizon ne suffit pas.</p></div>
+            </aside>
+          </div>
+          <article class="card results-card">
+            <div class="card-heading"><div><div class="section-kicker">RÉSULTATS RECALCULÉS</div><h2>Synthèse des lots sélectionnés</h2></div><span class="result-live"><span></span>Calcul en direct</span></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Lot</th><th>CAPEX</th><th>OPEX / an</th><th>Gain brut / an</th><th>Gain net / an</th><th>ROI net annuel</th><th>Payback</th><th>VAN</th></tr></thead><tbody id="financial-results"></tbody><tfoot id="financial-total"></tfoot></table></div>
+            <div class="results-chart-wrap"><div class="section-kicker">VALEUR ACTUALISÉE NETTE</div><div id="financial-chart" class="financial-chart" aria-label="Comparaison des VAN simulées"></div></div>
+            <p class="table-disclaimer">Tous les résultats de cette vue sont des hypothèses de simulation et ne constituent pas une estimation confirmée des gains d’AT02.</p>
+          </article>
+        </section>
+
+        <section class="view" id="view-decision" aria-labelledby="decision-title">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>PRIORISATION · DÉPENDANCES · DÉPLOIEMENT</div><h1 id="decision-title">Aide à la décision</h1><p class="lead">Classez les lots de façon traçable, puis adaptez la roadmap aux contraintes du scénario.</p></div>
+            <span class="source-badge sim-badge">AHP documenté · recalcul distinct</span>
+          </div>
+          <div class="notice notice-simulation"><span class="notice-icon">≈</span><div><strong>Classement exploratoire du binôme</strong><p>Les poids, notes, CR et classement publiés sont des éléments documentaires du classeur AHP, mais ils ne constituent pas un avis expert OCP ni une validation de l’encadrante. Les notes éditées et le score recalculé dans le tableau sont un scénario distinct. Durées, dépendances et capacité de roadmap sont des hypothèses modifiables.</p></div></div>
+          <div class="decision-grid">
+            <article class="card ahp-card">
+              <div class="card-heading"><div><div class="section-kicker">MÉTHODE AHP · SOURCE DU BINÔME</div><h2>Poids et classement rapportés</h2></div><span class="tag tag-sim">Exploratoire · non expert OCP</span></div>
+              <p class="card-intro">Poids, CR et classement ci-dessous sont repris du classeur AHP. La matrice de comparaison complète n’est pas disponible dans le contexte transmis et n’est pas reconstruite par supposition.</p>
+              <div class="ahp-source-grid" id="ahp-source-results"></div>
+              <div class="ahp-limit-note"><strong>Limite de traçabilité :</strong> le CR rapporté est de 1,81 %. Les comparaisons par paires d’origine ne sont pas reproduites; les pondérations sont utilisées pour une simulation distincte, clairement identifiée, ci-dessous.</div>
+            </article>
+            <article class="card constraints-card">
+              <div class="section-kicker">CONTRAINTES DU SCÉNARIO</div><h2>Ressources disponibles</h2>
+              <div class="field-stack">
+                <label for="budget-limit">Budget CAPEX total <span class="field-unit">MAD · hypothèse modifiable</span></label><div class="input-wrap"><input id="budget-limit" type="number" min="0" step="10000" value="128000"><span>MAD</span></div>
+                <label for="capacity-limit">Capacité de réalisation <span class="field-unit">hypothèse modifiable</span></label><div class="input-wrap"><input id="capacity-limit" type="number" min="1" max="4" step="1" value="2"><span>lots</span></div>
+                <label for="roadmap-horizon">Horizon de roadmap <span class="field-unit">référence documentaire</span></label><div class="input-wrap"><input id="roadmap-horizon" type="number" min="18" max="36" step="1" value="24"><span>mois</span></div>
+              </div>
+              <div class="assumption-warning"><span>◆</span><p><strong>Hypothèses de simulation</strong><br>Budget, capacité et durées sont modifiables. Horizon de référence du rapport : 24 mois.</p></div>
+              <div id="budget-status" class="budget-status"></div>
+            </article>
+          </div>
+          <article class="card comparison-card">
+            <div class="card-heading"><div><div class="section-kicker">COMPARAISON DES QUATRE LOTS</div><h2>Score multicritère et faisabilité</h2></div><span class="muted-caption">Notes exploratoires rapportées · modifiables</span></div>
+            <p class="card-intro">Notes (V, R, E, D) rapportées dans le classeur : modifiables pour le scénario. La simulation utilise les poids documentés (V 29,72 %, R 48,09 %, E 11,89 %, D 10,30 %); E (effort) et D (dépendance) sont inversés. Le classement recalculé est un indicateur pondéré exploratoire, distinct des pourcentages AHP publiés.</p>
+            <div class="table-wrap"><table class="data-table comparison-table"><thead id="comparison-head"></thead><tbody id="comparison-body"></tbody></table></div>
+            <div id="dependency-legend" class="dependency-legend"></div>
+          </article>
+          <article class="card roadmap-card">
+            <div class="card-heading"><div><div class="section-kicker">PLAN DE DÉPLOIEMENT</div><h2>Roadmap priorisée</h2></div><span id="roadmap-summary" class="tag tag-neutral"></span></div>
+            <p class="card-intro">Le rapport indique un horizon de 24 mois. Les intitulés, durées et dépendances affichés ci-dessous servent à démontrer le recalcul sous contraintes; ils doivent être remplacés par les jalons et responsabilités validés du dossier AT02.</p>
+            <div class="roadmap-ruler"><span>Mois 0</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="ruler-end">Mois 24</span></div>
+            <div id="roadmap-list" class="roadmap-list"></div>
+            <div class="roadmap-legend"><span><i class="legend-dot included"></i>Planifié dans l’horizon</span><span><i class="legend-dot excluded"></i>Non planifié</span><span class="roadmap-note">Les dépendances conditionnent l’ordre d’éligibilité des lots.</span></div>
+          </article>
+        </section>
+      </main>
+      <footer class="app-footer"><span>Maintenance 4.0 · Groupe 10 · ENSAM Meknès</span><span>AT02 · JFC II – OCP Jorf Lasfar</span></footer>
+    </div>
+  </div>
+  <div class="mobile-backdrop" id="mobile-backdrop"></div>
+</body>
+</html>
