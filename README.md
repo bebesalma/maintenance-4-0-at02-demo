@@ -28,6 +28,11 @@ exploratoires du binôme, les validations de l'encadrante et les hypothèses
 modifiables de simulation. Aucun résultat du pipeline NASA IMS n'est utilisé
 comme donnée du convoyeur.
 
+Notre encadrante a confirmé la présence de capteurs. L'inventaire précis des
+capteurs installés sur AT02, leur connectivité et leur mode de transmission
+des données restent à vérifier. Cette confirmation ne valide pas les KPI ni
+les évaluations de maturité/AHP du binôme.
+
 Les données documentaires reprises comprennent les indicateurs rapportés
 (MTBF 808,5289 h, MTTR 2,1378 h, disponibilité 99,736 %, TRG panne 0,26 %),
 neuf événements 2022 totalisant 19,25 h et les neuf catégories Pareto. La
@@ -49,24 +54,42 @@ distinct du classement publié.
 Les valeurs initiales du modèle sont des **hypothèses de simulation**
 modifiables : CAPEX L1–L4 de 18 000, 30 000, 55 000 et 25 000 MAD; arrêts
 évités de 0,8, 2,0, 1,5 et 0,7 h/an; coût horaire de 10 000 MAD/h; OPEX de
-10 % du CAPEX/an; taux d'actualisation de 8 % et horizon de 5 ans. Les noms,
-durées et dépendances des lots sont des exemples à confirmer.
+10 % du CAPEX/an; taux d'actualisation de 8 % et horizon de 5 ans. Les
+intitulés ci-dessous sont ceux fournis pour le démonstrateur; les durées et
+dépendances restent à confirmer.
+
+- L1 : Structuration des données, inspections et dashboard
+- L2 : Fiabilisation mécanique du convoyeur AT02
+- L3 : Capteurs, acquisition des données et alertes
+- L4 : Analyse avancée et maintenance prédictive
 
 - Gain brut annuel = heures d'arrêt évitées × coût horaire.
 - Gain net annuel = gain brut annuel − OPEX annuel.
 - ROI net annuel = gain net annuel / CAPEX.
-- Payback = CAPEX / gain net annuel s'il est positif; indiqué non atteint
-  lorsque l'horizon ne suffit pas.
+- Payback = CAPEX / gain net annuel s'il est positif; il peut dépasser
+  l'horizon de la VAN.
 - VAN = −CAPEX + somme des gains nets annuels actualisés en fin d'année.
+
+Le comparatif présente toujours chaque lot séparément. Aucun total de gains
+n'est calculé, afin d'éviter de compter deux fois des arrêts évités qui
+pourraient se recouvrir. Avec les valeurs initiales, les gains nets annuels
+L1–L4 sont 6 200 / 17 000 / 9 500 / 4 500 MAD; les ROI nets annuels sont
+34,4 / 56,7 / 17,3 / 18,0 %; les paybacks sont 2,90 / 1,76 / 5,79 / 5,56
+ans; les VAN sur 5 ans à 8 % sont 6 755 / 37 876 / −17 069 / −7 033 MAD.
 
 ## Scénarios de démonstration
 
 1. Modifier le CAPEX d'un lot : l'OPEX, les gains nets, le ROI net annuel,
    le payback et la VAN sont recalculés.
-2. Dans l'aide à la décision, régler le budget à 70 000 MAD : les lots non
+2. Modifier le coût horaire : le gain net, le ROI net annuel et la VAN sont
+   recalculés.
+3. Dans l'aide à la décision, régler le budget à 70 000 MAD : les lots non
    planifiés affichent la contrainte bloquante.
-3. Rétablir 128 000 MAD, régler la capacité à un lot et l'horizon à 18 mois :
+4. Avec un budget de 128 000 MAD et un horizon de 24 mois, réduire la capacité
+   à un lot en parallèle : les dates sont recalculées en préservant les
+   dépendances.
+5. Rétablir 128 000 MAD, régler la capacité à un lot et l'horizon à 18 mois :
    la roadmap replanifie selon les dépendances et signale les lots hors
    horizon.
-4. Modifier une note AHP : le score de scénario est recalculé sans changer le
+6. Modifier une note AHP : le score de scénario est recalculé sans changer le
    classement publié.

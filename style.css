@@ -223,6 +223,11 @@ h3 { font-size: 13px; letter-spacing: -.01em; }
 .data-table tbody tr:last-child td { border-bottom-color: #e8edef; }
 .data-table tfoot td { padding: 11px 9px; color: #28444f; background: #f7faf9; font-weight: 700; }
 .lot-name-cell { font-weight: 700; color: #34515b !important; }
+.results-card .data-table { min-width: 900px; }
+.results-card .lot-name-cell { min-width: 180px; white-space: normal !important; }
+.results-card .lot-name-cell small { display: block; max-width: 210px; margin-top: 4px; color: #71858c; font-size: 8px; font-weight: 500; line-height: 1.45; white-space: normal; }
+.results-card .selection-pill { display: inline-block; padding: 4px 6px; border-radius: 4px; color: #839197; background: #f0f3f4; font-size: 7px; white-space: nowrap; }
+.results-card .selection-pill.included { color: #287c6d; background: #e8f5f1; }
 .value-negative { color: #b54d48 !important; }
 .empty-row { padding: 20px !important; color: #94a1a5 !important; text-align: center; white-space: normal !important; }
 .results-chart-wrap { margin-top: 18px; }

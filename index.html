@@ -91,7 +91,7 @@
           </div>
           <div class="evidence-grid">
             <article class="evidence-card evidence-confirmed"><span class="evidence-label"><span class="label-dot"></span>DONNÉES DOCUMENTAIRES</span><h3>Étude et historique AT02</h3><p>KPI rapportés, 9 événements 2022 totalisant 19,25 h, modes de défaillance et maturité estimée par dimension.</p><small>Rapport AT02 intégré et classeur Pareto/diagnostic fournis; couverture non exhaustive.</small></article>
-            <article class="evidence-card evidence-pending"><span class="evidence-label"><span class="label-dot"></span>ENCADRANTE · À CONFIRMER</span><h3>Validation des constats</h3><p>Aucune validation indépendante de l’encadrante n’est identifiée dans les éléments transmis.</p><small>Les niveaux de maturité et résultats AHP restent des évaluations exploratoires du binôme.</small></article>
+            <article class="evidence-card evidence-confirmed"><span class="evidence-label"><span class="label-dot"></span>ENCADRANTE · CONFIRMÉ</span><h3>Présence de capteurs</h3><p>La présence de capteurs a été confirmée par notre encadrante. Toutefois, l’inventaire précis des capteurs installés sur AT02, leur connectivité et leur mode de transmission des données restent à vérifier.</p><small>Cette confirmation porte sur la présence de capteurs, pas sur leur inventaire ni leur intégration numérique.</small></article>
             <article class="evidence-card evidence-simulation"><span class="evidence-label"><span class="label-dot"></span>HYPOTHÈSES DE SIMULATION</span><h3>Scénarios et lots</h3><p>Le modèle financier fournit des hypothèses modifiables. Les noms, durées et dépendances des lots sont à confirmer.</p><small>Les résultats calculés ne constituent pas une estimation validée des gains d’AT02.</small></article>
           </div>
           <div class="brief-summary">
@@ -144,7 +144,7 @@
             <div><div class="eyebrow"><span class="eyebrow-line"></span>SCÉNARIOS · MODÈLE FINANCIER</div><h1 id="sim-title">Simulateur économique</h1><p class="lead">Ajustez les paramètres des lots et comparez leur valeur sur l’horizon retenu.</p></div>
             <span class="source-badge sim-badge">Hypothèses de simulation · modifiables</span>
           </div>
-          <div class="notice notice-simulation"><span class="notice-icon">≈</span><div><strong>Hypothèses de simulation · modèle économique fourni</strong><p>CAPEX, heures évitées, coût horaire, OPEX, horizon et taux sont des hypothèses modifiables issues du classeur économique. Elles ne sont pas des gains validés pour AT02.</p></div></div>
+          <div class="notice notice-simulation"><span class="notice-icon">≈</span><div><strong>Hypothèses pédagogiques de simulation</strong><p>CAPEX, heures évitées, coût horaire, OPEX, horizon et taux sont modifiables; ces valeurs ne sont pas des données financières validées par OCP. Les quatre lots sont comparés séparément : leurs gains ne sont pas additionnés, car ils peuvent se recouper.</p></div></div>
           <div class="sim-layout">
             <div class="sim-main">
               <div class="section-title-row sim-title-row"><div><div class="section-kicker">PORTEFEUILLE DE TRANSFORMATION</div><h2>Configurez les lots</h2></div><span class="muted-caption">Montants en MAD · valeurs de démonstration</span></div>
@@ -157,14 +157,14 @@
                 <label for="discount-rate">Taux d’actualisation <span class="field-unit">par an</span></label><div class="input-wrap"><input id="discount-rate" type="number" min="0" max="100" step="0.5" value="8"><span>%</span></div>
               </div>
               <div class="assumption-warning"><span>◆</span><p><strong>Hypothèse de simulation</strong><br>Horizon et taux éditables. À valider avec les règles financières du projet.</p></div>
-              <div class="formula-note"><strong>Conventions de calcul</strong><p>Gain annuel = heures d’arrêt évitées × coût horaire.<br>Gain net annuel = gain annuel − OPEX.<br>ROI net annuel = gain net annuel / CAPEX.<br>VAN = −CAPEX + somme des gains nets actualisés.</p><p>Payback = CAPEX / gain net annuel; il est indiqué non atteint si l’horizon ne suffit pas.</p></div>
+              <div class="formula-note"><strong>Conventions de calcul</strong><p>Gain brut annuel = heures d’arrêt évitées × coût horaire.<br>Gain net annuel = gain brut annuel − OPEX annuel.<br>ROI net annuel = gain net annuel / CAPEX.<br>VAN = −CAPEX + somme des gains nets actualisés sur l’horizon.</p><p>Payback simple = CAPEX / gain net annuel; il peut dépasser l’horizon de calcul de la VAN.</p></div>
             </aside>
           </div>
           <article class="card results-card">
-            <div class="card-heading"><div><div class="section-kicker">RÉSULTATS RECALCULÉS</div><h2>Synthèse des lots sélectionnés</h2></div><span class="result-live"><span></span>Calcul en direct</span></div>
-            <div class="table-wrap"><table class="data-table"><thead><tr><th>Lot</th><th>CAPEX</th><th>OPEX / an</th><th>Gain brut / an</th><th>Gain net / an</th><th>ROI net annuel</th><th>Payback</th><th>VAN</th></tr></thead><tbody id="financial-results"></tbody><tfoot id="financial-total"></tfoot></table></div>
-            <div class="results-chart-wrap"><div class="section-kicker">VALEUR ACTUALISÉE NETTE</div><div id="financial-chart" class="financial-chart" aria-label="Comparaison des VAN simulées"></div></div>
-            <p class="table-disclaimer">Tous les résultats de cette vue sont des hypothèses de simulation et ne constituent pas une estimation confirmée des gains d’AT02.</p>
+            <div class="card-heading"><div><div class="section-kicker">RÉSULTATS RECALCULÉS</div><h2>Comparatif dynamique des quatre lots</h2></div><span class="result-live"><span></span>Calcul en direct · lots comparés séparément</span></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Roadmap</th><th>Lot</th><th>CAPEX</th><th>Gain brut / an</th><th>OPEX / an</th><th>Gain net / an</th><th>ROI net annuel</th><th>Payback</th><th id="npv-column-heading">VAN (5 ans)</th></tr></thead><tbody id="financial-results"></tbody></table></div>
+            <div class="results-chart-wrap"><div class="section-kicker">VAN COMPARÉE PAR LOT · SANS CUMUL</div><div id="financial-chart" class="financial-chart" aria-label="Comparaison séparée des VAN des quatre lots"></div></div>
+            <p class="table-disclaimer">Toutes les lignes sont des hypothèses de simulation, non validées financièrement par OCP. Les gains sont présentés individuellement; aucun total n’est calculé afin d’éviter leur double comptage potentiel. « Roadmap » indique seulement si le lot est inclus dans le scénario de déploiement.</p>
           </article>
         </section>
 

@@ -39,8 +39,8 @@ const DATA = {
     {
       id: "L1",
       title: "Lot 1",
-      subtitle: "Intitulé fonctionnel à confirmer",
-      description: "Nom, périmètre et critères d’acceptation à reprendre de l’étude AT02.",
+      economicTitle: "Structuration des données, inspections et dashboard",
+      description: "Périmètre des inspections, données suivies et contenus du dashboard à préciser.",
       capex: 18000,
       avoidedHours: 0.8,
       downtimeCost: 10000,
@@ -52,8 +52,8 @@ const DATA = {
     {
       id: "L2",
       title: "Lot 2",
-      subtitle: "Intitulé fonctionnel à confirmer",
-      description: "Nom, périmètre et critères d’acceptation à reprendre de l’étude AT02.",
+      economicTitle: "Fiabilisation mécanique du convoyeur AT02",
+      description: "Périmètre des actions de fiabilisation mécanique à préciser.",
       capex: 30000,
       avoidedHours: 2,
       downtimeCost: 10000,
@@ -65,8 +65,8 @@ const DATA = {
     {
       id: "L3",
       title: "Lot 3",
-      subtitle: "Intitulé fonctionnel à confirmer",
-      description: "Nom, périmètre et critères d’acceptation à reprendre de l’étude AT02.",
+      economicTitle: "Capteurs, acquisition des données et alertes",
+      description: "Présence de capteurs confirmée; inventaire, connectivité et transmission restent à vérifier.",
       capex: 55000,
       avoidedHours: 1.5,
       downtimeCost: 10000,
@@ -78,8 +78,8 @@ const DATA = {
     {
       id: "L4",
       title: "Lot 4",
-      subtitle: "Intitulé fonctionnel à confirmer",
-      description: "Nom, périmètre et critères d’acceptation à reprendre de l’étude AT02.",
+      economicTitle: "Analyse avancée et maintenance prédictive",
+      description: "Cas d’usage, données d’apprentissage et critères d’acceptation à préciser.",
       capex: 25000,
       avoidedHours: 0.7,
       downtimeCost: 10000,
@@ -167,9 +167,11 @@ function calcLot(lot) {
 }
 
 function formatPayback(value) {
-  if (value === null) return "Non atteint";
-  if (value > state.horizonYears) return `Non atteint (> ${state.horizonYears} ans)`;
-  return `${nf.format(value)} ans`;
+  if (value === null) return "—";
+  return `${new Intl.NumberFormat("fr-FR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(value)} ans`;
 }
 
 function renderEconomicLots() {
@@ -179,7 +181,7 @@ function renderEconomicLots() {
         <input class="lot-select" type="checkbox" data-field="selected" data-lot="${lot.id}" aria-label="Inclure ${lot.id} dans le scénario" ${lot.selected ? "checked" : ""}>
         <div>
           <span class="lot-code">${lot.id}</span>
-          <h3>${escapeHTML(lot.title)} · ${escapeHTML(lot.subtitle)}</h3>
+          <h3>${escapeHTML(lot.economicTitle)}</h3>
           <p class="lot-desc">${escapeHTML(lot.description)}</p>
         </div>
       </div>
@@ -194,44 +196,29 @@ function renderEconomicLots() {
 }
 
 function renderFinancialResults() {
-  const selected = state.lots.filter((lot) => lot.selected);
   const body = byId("financial-results");
-  const totalFooter = byId("financial-total");
   const chart = byId("financial-chart");
-  if (!selected.length) {
-    body.innerHTML = '<tr><td class="empty-row" colspan="8">Sélectionnez au moins un lot pour calculer les résultats.</td></tr>';
-    totalFooter.innerHTML = "";
-    chart.innerHTML = '<p class="empty-row">Aucun lot sélectionné.</p>';
-    return;
-  }
-  const computed = selected.map((lot) => ({ lot, ...calcLot(lot) }));
-  const totals = {
-    capex: sum(computed.map((item) => item.lot.capex)),
-    opex: sum(computed.map((item) => item.opex)),
-    gross: sum(computed.map((item) => item.gross)),
-    net: sum(computed.map((item) => item.net)),
-    npv: sum(computed.map((item) => item.npv))
-  };
-  const roi = totals.capex > 0 ? (totals.net / totals.capex) * 100 : null;
-  const payback = totals.net > 0 ? totals.capex / totals.net : null;
+  const computed = state.lots.map((lot) => ({ lot, ...calcLot(lot) }));
+  const npvHeading = document.querySelector("#financial-results").closest("table").querySelector("#npv-column-heading");
+  npvHeading.textContent = `VAN (${state.horizonYears} ans)`;
   body.innerHTML = computed.map((item) => `
     <tr>
-      <td class="lot-name-cell">${item.lot.id}</td>
+      <td><span class="selection-pill ${item.lot.selected ? "included" : ""}">${item.lot.selected ? "Sélectionné" : "Non sélectionné"}</span></td>
+      <td class="lot-name-cell">${item.lot.id}<small>${escapeHTML(item.lot.economicTitle)}</small></td>
       <td>${displayMad(item.lot.capex)}</td>
-      <td>${displayMad(item.opex)}</td>
       <td>${displayMad(item.gross)}</td>
+      <td>${displayMad(item.opex)}</td>
       <td class="${item.net < 0 ? "value-negative" : ""}">${displayMad(item.net)}</td>
-      <td>${item.roi === null ? "—" : percent(item.roi)}</td>
+      <td>${item.roi === null ? "—" : percent(item.roi, 1)}</td>
       <td>${formatPayback(item.payback)}</td>
       <td class="${item.npv < 0 ? "value-negative" : ""}">${displayMad(item.npv)}</td>
     </tr>`).join("");
-  totalFooter.innerHTML = `<tr><td>Total portefeuille</td><td>${displayMad(totals.capex)}</td><td>${displayMad(totals.opex)}</td><td>${displayMad(totals.gross)}</td><td>${displayMad(totals.net)}</td><td>${roi === null ? "—" : percent(roi)}</td><td>${formatPayback(payback)}</td><td>${displayMad(totals.npv)}</td></tr>`;
 
   const maxAbsNpv = Math.max(...computed.map((item) => Math.abs(item.npv)), 1);
   chart.innerHTML = computed.map((item) => {
     const width = Math.max(2, (Math.abs(item.npv) / maxAbsNpv) * 100);
     return `<div class="financial-bar-row">
-      <span class="financial-bar-label">${item.lot.id} · ${escapeHTML(item.lot.title)}</span>
+      <span class="financial-bar-label">${item.lot.id} · ${escapeHTML(item.lot.economicTitle)}</span>
       <span class="financial-bar-track"><i class="financial-bar-fill ${item.npv < 0 ? "negative" : ""}" style="width:${width}%"></i></span>
       <span class="financial-bar-value">${displayMad(item.npv)}</span>
     </div>`;
