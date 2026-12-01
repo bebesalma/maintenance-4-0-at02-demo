@@ -55,8 +55,8 @@ Les valeurs initiales du modèle sont des **hypothèses de simulation**
 modifiables : CAPEX L1–L4 de 18 000, 30 000, 55 000 et 25 000 MAD; arrêts
 évités de 0,8, 2,0, 1,5 et 0,7 h/an; coût horaire de 10 000 MAD/h; OPEX de
 10 % du CAPEX/an; taux d'actualisation de 8 % et horizon de 5 ans. Les
-intitulés ci-dessous sont ceux fournis pour le démonstrateur; les durées et
-dépendances restent à confirmer.
+intitulés ci-dessous sont ceux fournis pour le démonstrateur; les durées
+restent à confirmer.
 
 - L1 : Structuration des données, inspections et dashboard
 - L2 : Fiabilisation mécanique du convoyeur AT02
@@ -76,6 +76,19 @@ pourraient se recouvrir. Avec les valeurs initiales, les gains nets annuels
 L1–L4 sont 6 200 / 17 000 / 9 500 / 4 500 MAD; les ROI nets annuels sont
 34,4 / 56,7 / 17,3 / 18,0 %; les paybacks sont 2,90 / 1,76 / 5,79 / 5,56
 ans; les VAN sur 5 ans à 8 % sont 6 755 / 37 876 / −17 069 / −7 033 MAD.
+La VAN totale affichée est la somme des VAN individuelles sous l'hypothèse
+d'un lancement simultané des quatre lots à la date initiale; elle ne représente
+pas la VAN d'un déploiement progressif selon la roadmap.
+
+## Planification de la roadmap
+
+La capacité est le nombre maximal de lots qui peuvent se chevaucher en
+exécution, et non le nombre total de lots. Le planning vérifie à chaque mois
+qu'il ne dépasse pas cette capacité et reste dans l'horizon de 24 mois.
+Prérequis appliqués : L1 et L2 sont indépendants; L3 nécessite L1; L4
+nécessite L1 et L3. Les durées restent des hypothèses modifiables. Chaque lot
+non planifié affiche le blocage : budget insuffisant, capacité/horizon
+insuffisant ou prérequis non satisfait.
 
 ## Scénarios de démonstration
 

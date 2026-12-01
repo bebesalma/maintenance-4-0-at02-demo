@@ -163,8 +163,10 @@
           <article class="card results-card">
             <div class="card-heading"><div><div class="section-kicker">RÉSULTATS RECALCULÉS</div><h2>Comparatif dynamique des quatre lots</h2></div><span class="result-live"><span></span>Calcul en direct · lots comparés séparément</span></div>
             <div class="table-wrap"><table class="data-table"><thead><tr><th>Roadmap</th><th>Lot</th><th>CAPEX</th><th>Gain brut / an</th><th>OPEX / an</th><th>Gain net / an</th><th>ROI net annuel</th><th>Payback</th><th id="npv-column-heading">VAN (5 ans)</th></tr></thead><tbody id="financial-results"></tbody></table></div>
+            <div class="financial-total-npv"><span>VAN totale simplifiée · quatre lots lancés à M0</span><strong id="financial-total-npv">—</strong></div>
+            <p class="portfolio-npv-note">La VAN totale présentée correspond à la somme des VAN individuelles en supposant un lancement simultané des quatre lots à la date initiale. Elle ne représente pas encore la VAN d'un déploiement progressif selon la roadmap. Cette somme suppose que les gains de chaque lot ne se recouvrent pas.</p>
             <div class="results-chart-wrap"><div class="section-kicker">VAN COMPARÉE PAR LOT · SANS CUMUL</div><div id="financial-chart" class="financial-chart" aria-label="Comparaison séparée des VAN des quatre lots"></div></div>
-            <p class="table-disclaimer">Toutes les lignes sont des hypothèses de simulation, non validées financièrement par OCP. Les gains sont présentés individuellement; aucun total n’est calculé afin d’éviter leur double comptage potentiel. « Roadmap » indique seulement si le lot est inclus dans le scénario de déploiement.</p>
+            <p class="table-disclaimer">Toutes les lignes sont des hypothèses de simulation, non validées financièrement par OCP. Les gains annuels et le ROI ne sont pas cumulés; la VAN totale simplifiée ci-dessus est une somme de VAN individuelles et suppose l’absence de recouvrement des gains. « Roadmap » indique seulement si le lot est inclus dans le scénario de déploiement.</p>
           </article>
         </section>
 
@@ -173,7 +175,7 @@
             <div><div class="eyebrow"><span class="eyebrow-line"></span>PRIORISATION · DÉPENDANCES · DÉPLOIEMENT</div><h1 id="decision-title">Aide à la décision</h1><p class="lead">Classez les lots de façon traçable, puis adaptez la roadmap aux contraintes du scénario.</p></div>
             <span class="source-badge sim-badge">AHP documenté · recalcul distinct</span>
           </div>
-          <div class="notice notice-simulation"><span class="notice-icon">≈</span><div><strong>Classement exploratoire du binôme</strong><p>Les poids, notes, CR et classement publiés sont des éléments documentaires du classeur AHP, mais ils ne constituent pas un avis expert OCP ni une validation de l’encadrante. Les notes éditées et le score recalculé dans le tableau sont un scénario distinct. Durées, dépendances et capacité de roadmap sont des hypothèses modifiables.</p></div></div>
+          <div class="notice notice-simulation"><span class="notice-icon">≈</span><div><strong>Classement exploratoire du binôme</strong><p>Les poids, notes, CR et classement publiés sont des éléments documentaires du classeur AHP, mais ils ne constituent pas un avis expert OCP ni une validation de l’encadrante. Les notes éditées et le score recalculé dans le tableau sont un scénario distinct. Les prérequis L1→L3→L4 et l’indépendance de L2 sont appliqués à la roadmap; seules les durées et la capacité restent des hypothèses modifiables.</p></div></div>
           <div class="decision-grid">
             <article class="card ahp-card">
               <div class="card-heading"><div><div class="section-kicker">MÉTHODE AHP · SOURCE DU BINÔME</div><h2>Poids et classement rapportés</h2></div><span class="tag tag-sim">Exploratoire · non expert OCP</span></div>
@@ -185,10 +187,10 @@
               <div class="section-kicker">CONTRAINTES DU SCÉNARIO</div><h2>Ressources disponibles</h2>
               <div class="field-stack">
                 <label for="budget-limit">Budget CAPEX total <span class="field-unit">MAD · hypothèse modifiable</span></label><div class="input-wrap"><input id="budget-limit" type="number" min="0" step="10000" value="128000"><span>MAD</span></div>
-                <label for="capacity-limit">Capacité de réalisation <span class="field-unit">hypothèse modifiable</span></label><div class="input-wrap"><input id="capacity-limit" type="number" min="1" max="4" step="1" value="2"><span>lots</span></div>
+                <label for="capacity-limit">Capacité simultanée <span class="field-unit">maximum de lots en exécution</span></label><div class="input-wrap"><input id="capacity-limit" type="number" min="1" max="4" step="1" value="2"><span>lots</span></div>
                 <label for="roadmap-horizon">Horizon de roadmap <span class="field-unit">référence documentaire</span></label><div class="input-wrap"><input id="roadmap-horizon" type="number" min="18" max="36" step="1" value="24"><span>mois</span></div>
               </div>
-              <div class="assumption-warning"><span>◆</span><p><strong>Hypothèses de simulation</strong><br>Budget, capacité et durées sont modifiables. Horizon de référence du rapport : 24 mois.</p></div>
+              <div class="assumption-warning"><span>◆</span><p><strong>Hypothèses de simulation</strong><br>La capacité est le nombre maximal de lots qui se chevauchent. Budget, capacité et durées sont modifiables; horizon de référence : 24 mois.</p></div>
               <div id="budget-status" class="budget-status"></div>
             </article>
           </div>
@@ -200,7 +202,7 @@
           </article>
           <article class="card roadmap-card">
             <div class="card-heading"><div><div class="section-kicker">PLAN DE DÉPLOIEMENT</div><h2>Roadmap priorisée</h2></div><span id="roadmap-summary" class="tag tag-neutral"></span></div>
-            <p class="card-intro">Le rapport indique un horizon de 24 mois. Les intitulés, durées et dépendances affichés ci-dessous servent à démontrer le recalcul sous contraintes; ils doivent être remplacés par les jalons et responsabilités validés du dossier AT02.</p>
+            <p class="card-intro">L’horizon de référence est de 24 mois. L1 et L2 peuvent démarrer indépendamment; L3 attend L1; L4 attend L1 et L3. Les durées sont des hypothèses, les dates sont recalculées selon capacité et budget. Les jalons et responsabilités restent à confirmer.</p>
             <div class="roadmap-ruler"><span>Mois 0</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="ruler-end">Mois 24</span></div>
             <div id="roadmap-list" class="roadmap-list"></div>
             <div class="roadmap-legend"><span><i class="legend-dot included"></i>Planifié dans l’horizon</span><span><i class="legend-dot excluded"></i>Non planifié</span><span class="roadmap-note">Les dépendances conditionnent l’ordre d’éligibilité des lots.</span></div>

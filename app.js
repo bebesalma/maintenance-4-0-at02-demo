@@ -38,8 +38,7 @@ const DATA = {
   lots: [
     {
       id: "L1",
-      title: "Lot 1",
-      economicTitle: "Structuration des données, inspections et dashboard",
+      title: "Structuration des données, inspections et dashboard",
       description: "Périmètre des inspections, données suivies et contenus du dashboard à préciser.",
       capex: 18000,
       avoidedHours: 0.8,
@@ -51,41 +50,38 @@ const DATA = {
     },
     {
       id: "L2",
-      title: "Lot 2",
-      economicTitle: "Fiabilisation mécanique du convoyeur AT02",
+      title: "Fiabilisation mécanique du convoyeur AT02",
       description: "Périmètre des actions de fiabilisation mécanique à préciser.",
       capex: 30000,
       avoidedHours: 2,
       downtimeCost: 10000,
       opexRate: 10,
       duration: 6,
-      dependencies: ["L1"],
+      dependencies: [],
       scores: { V: 5, R: 5, E: 3, D: 2 }
     },
     {
       id: "L3",
-      title: "Lot 3",
-      economicTitle: "Capteurs, acquisition des données et alertes",
+      title: "Capteurs, acquisition des données et alertes",
       description: "Présence de capteurs confirmée; inventaire, connectivité et transmission restent à vérifier.",
       capex: 55000,
       avoidedHours: 1.5,
       downtimeCost: 10000,
       opexRate: 10,
       duration: 7,
-      dependencies: ["L1", "L2"],
+      dependencies: ["L1"],
       scores: { V: 4, R: 4, E: 4, D: 3 }
     },
     {
       id: "L4",
-      title: "Lot 4",
-      economicTitle: "Analyse avancée et maintenance prédictive",
+      title: "Analyse avancée et maintenance prédictive",
       description: "Cas d’usage, données d’apprentissage et critères d’acceptation à préciser.",
       capex: 25000,
       avoidedHours: 0.7,
       downtimeCost: 10000,
       opexRate: 10,
       duration: 6,
-      dependencies: ["L1"],
+      dependencies: ["L1", "L3"],
       scores: { V: 3, R: 3, E: 5, D: 4 }
     }
   ]
@@ -181,7 +177,7 @@ function renderEconomicLots() {
         <input class="lot-select" type="checkbox" data-field="selected" data-lot="${lot.id}" aria-label="Inclure ${lot.id} dans le scénario" ${lot.selected ? "checked" : ""}>
         <div>
           <span class="lot-code">${lot.id}</span>
-          <h3>${escapeHTML(lot.economicTitle)}</h3>
+          <h3>${escapeHTML(lot.title)}</h3>
           <p class="lot-desc">${escapeHTML(lot.description)}</p>
         </div>
       </div>
@@ -204,7 +200,7 @@ function renderFinancialResults() {
   body.innerHTML = computed.map((item) => `
     <tr>
       <td><span class="selection-pill ${item.lot.selected ? "included" : ""}">${item.lot.selected ? "Sélectionné" : "Non sélectionné"}</span></td>
-      <td class="lot-name-cell">${item.lot.id}<small>${escapeHTML(item.lot.economicTitle)}</small></td>
+      <td class="lot-name-cell">${item.lot.id}<small>${escapeHTML(item.lot.title)}</small></td>
       <td>${displayMad(item.lot.capex)}</td>
       <td>${displayMad(item.gross)}</td>
       <td>${displayMad(item.opex)}</td>
@@ -213,12 +209,13 @@ function renderFinancialResults() {
       <td>${formatPayback(item.payback)}</td>
       <td class="${item.npv < 0 ? "value-negative" : ""}">${displayMad(item.npv)}</td>
     </tr>`).join("");
+  byId("financial-total-npv").textContent = displayMad(sum(computed.map((item) => item.npv)));
 
   const maxAbsNpv = Math.max(...computed.map((item) => Math.abs(item.npv)), 1);
   chart.innerHTML = computed.map((item) => {
     const width = Math.max(2, (Math.abs(item.npv) / maxAbsNpv) * 100);
     return `<div class="financial-bar-row">
-      <span class="financial-bar-label">${item.lot.id} · ${escapeHTML(item.lot.economicTitle)}</span>
+      <span class="financial-bar-label">${item.lot.id} · ${escapeHTML(item.lot.title)}</span>
       <span class="financial-bar-track"><i class="financial-bar-fill ${item.npv < 0 ? "negative" : ""}" style="width:${width}%"></i></span>
       <span class="financial-bar-value">${displayMad(item.npv)}</span>
     </div>`;
@@ -270,7 +267,7 @@ function renderComparison() {
     const dependencyText = lot.dependencies.length ? lot.dependencies.join(" + ") : "Aucune";
     return `<tr>
       <td><input type="checkbox" class="lot-select" data-lot="${lot.id}" data-field="selected" aria-label="Inclure ${lot.id} dans la roadmap" ${lot.selected ? "checked" : ""}></td>
-      <td class="lot-name-cell">${lot.id}<br><small>À confirmer</small></td>
+      <td class="lot-name-cell">${lot.id}<br><small>${escapeHTML(lot.title)}</small></td>
       ${DATA.ahp.criteria.map((criterion) => `<td><select data-lot="${lot.id}" data-score="${criterion.key}" aria-label="Note ${criterion.key} de ${lot.id}">${[1, 2, 3, 4, 5].map((value) => `<option value="${value}" ${lot.scores[criterion.key] === value ? "selected" : ""}>${value}</option>`).join("")}</select></td>`).join("")}
       <td class="score-cell">${percent(score.relative)}<span class="score-track"><i style="width:${clamp(score.relative * 2.5, 0, 100)}%"></i></span></td>
       <td><span class="rank-chip ${rankById[lot.id] > 2 ? "dim" : ""}">${rankById[lot.id]}</span></td>
@@ -301,6 +298,8 @@ function buildRoadmap() {
   const rankById = Object.fromEntries(ranked.map((item, index) => [item.lot.id, index + 1]));
   const placements = [];
   const remaining = new Set(selected.map((lot) => lot.id));
+  const selectedIds = new Set(selected.map((lot) => lot.id));
+  const planningReasons = new Map();
   let budgetLeft = state.budget;
   while (remaining.size) {
     const ready = ranked.filter(({ lot }) => remaining.has(lot.id)
@@ -309,29 +308,50 @@ function buildRoadmap() {
     let placedOne = false;
     for (const candidate of ready) {
       const lot = candidate.lot;
-      if (lot.capex > budgetLeft) continue;
+      if (lot.capex > budgetLeft) {
+        planningReasons.set(lot.id, `Budget insuffisant : ${displayMad(lot.capex)} requis, ${displayMad(budgetLeft)} disponibles.`);
+        continue;
+      }
       const earliest = lot.dependencies.reduce((month, dependency) => {
         const prerequisite = placements.find((placement) => placement.id === dependency);
         return prerequisite ? Math.max(month, prerequisite.end) : month;
       }, 1);
       const start = fitStartMonth(earliest, lot.duration, state.capacity, placements, state.roadmapHorizon);
-      if (start === null) continue;
+      if (start === null) {
+        planningReasons.set(lot.id, `Capacité insuffisante : aucun créneau de ${lot.duration} mois disponible avant M${state.roadmapHorizon}.`);
+        continue;
+      }
       const end = start + lot.duration;
       placements.push({ id: lot.id, start, end, duration: lot.duration, capex: lot.capex, rank: rankById[lot.id] });
       budgetLeft -= lot.capex;
       remaining.delete(lot.id);
+      planningReasons.delete(lot.id);
       placedOne = true;
       break;
     }
     if (!placedOne) break;
   }
 
+  placements.sort((a, b) => a.start - b.start || a.end - b.end || a.rank - b.rank);
   const excluded = state.lots.filter((lot) => selected.some((item) => item.id === lot.id) && !placements.some((item) => item.id === lot.id));
   const excludedReason = (lot) => {
     const missingDeps = lot.dependencies.filter((dependency) => !placements.some((item) => item.id === dependency));
-    if (missingDeps.length) return `Dépendance non planifiée : ${missingDeps.join(", ")}.`;
-    if (lot.capex > budgetLeft) return `Budget restant insuffisant (${displayMad(budgetLeft)} disponibles).`;
-    return `Capacité ou horizon de ${state.roadmapHorizon} mois insuffisant.`;
+    const blockers = [];
+    if (missingDeps.length) {
+      const details = missingDeps.map((dependency) => {
+        if (!selectedIds.has(dependency)) return `${dependency} non sélectionné`;
+        const reason = planningReasons.get(dependency);
+        return reason ? `${dependency} non planifié (${reason})` : `${dependency} non planifié`;
+      });
+      blockers.push(`Prérequis non satisfait : ${details.join("; ")}.`);
+    }
+    const ownReason = planningReasons.get(lot.id)
+      || (lot.capex > budgetLeft ? `Budget insuffisant : ${displayMad(lot.capex)} requis, ${displayMad(budgetLeft)} disponibles.` : "");
+    if (ownReason && !blockers.includes(ownReason)) blockers.push(ownReason);
+    if (!blockers.length) {
+      blockers.push(`Capacité/horizon insuffisant : aucun créneau simultané de ${lot.duration} mois disponible avant M${state.roadmapHorizon}.`);
+    }
+    return blockers.join(" ");
   };
   const totalPlanned = sum(placements.map((item) => item.capex));
   const plannedMarkup = placements.map((placement) => {
@@ -340,7 +360,7 @@ function buildRoadmap() {
     const width = (placement.duration / state.roadmapHorizon) * 100;
     return `<article class="roadmap-item planned">
       <div class="roadmap-time">M${placement.start} – M${placement.end - 1}</div>
-      <div class="roadmap-content"><strong>${lot.id} · ${escapeHTML(lot.title)} <small>Intitulé à confirmer</small></strong><p>Durée simulée : ${placement.duration} mois · dépendances : ${lot.dependencies.length ? lot.dependencies.join(", ") : "aucune"}.</p><div class="roadmap-track"><i style="left:${left}%;width:${Math.min(width, 100 - left)}%"></i></div></div>
+      <div class="roadmap-content"><strong>${lot.id} · ${escapeHTML(lot.title)}</strong><p>Durée simulée : ${placement.duration} mois · prérequis : ${lot.dependencies.length ? lot.dependencies.join(", ") : "aucun"}.</p><div class="roadmap-track"><i style="left:${left}%;width:${Math.min(width, 100 - left)}%"></i></div></div>
       <div class="roadmap-meta"><b>Planifié · rang ${placement.rank}</b><span>${displayMad(placement.capex)}</span></div>
     </article>`;
   }).join("");
@@ -348,20 +368,20 @@ function buildRoadmap() {
     const scenarioRank = rankById[lot.id];
     return `<article class="roadmap-item unplanned">
       <div class="roadmap-time">Non planifié</div>
-      <div class="roadmap-content"><strong>${lot.id} · ${escapeHTML(lot.title)} <small>Intitulé à confirmer</small></strong><p>${escapeHTML(excludedReason(lot))} Dépendances prévues : ${lot.dependencies.length ? lot.dependencies.join(", ") : "aucune"}.</p></div>
+      <div class="roadmap-content"><strong>${lot.id} · ${escapeHTML(lot.title)}</strong><p>${escapeHTML(excludedReason(lot))} Prérequis : ${lot.dependencies.length ? lot.dependencies.join(", ") : "aucun"}.</p></div>
       <div class="roadmap-meta"><b>À replanifier · rang ${scenarioRank}</b><span>${displayMad(lot.capex)}</span></div>
     </article>`;
   }).join("");
   const unselectedMarkup = state.lots.filter((lot) => !lot.selected).map((lot) => `
     <article class="roadmap-item unplanned">
       <div class="roadmap-time">Non sélectionné</div>
-      <div class="roadmap-content"><strong>${lot.id} · ${escapeHTML(lot.title)} <small>Intitulé à confirmer</small></strong><p>Lot retiré du scénario actif. Dépendances prévues : ${lot.dependencies.length ? lot.dependencies.join(", ") : "aucune"}.</p></div>
+      <div class="roadmap-content"><strong>${lot.id} · ${escapeHTML(lot.title)}</strong><p>Lot non sélectionné pour cette roadmap. Prérequis : ${lot.dependencies.length ? lot.dependencies.join(", ") : "aucun"}.</p></div>
       <div class="roadmap-meta"><b>Hors scénario</b><span>${displayMad(lot.capex)}</span></div>
     </article>`).join("");
   const items = `${plannedMarkup}${unplannedMarkup}${unselectedMarkup}`;
   byId("roadmap-list").innerHTML = items || '<p class="empty-row">Aucun lot sélectionné dans le scénario.</p>';
   byId("roadmap-summary").textContent = `${placements.length} lot(s) planifié(s) · ${displayMad(totalPlanned)} / ${displayMad(state.budget)}`;
-  byId("budget-status").innerHTML = `<strong>${displayMad(totalPlanned)} planifiés</strong><br>${placements.length} lot(s) inclus sur ${selected.length} sélectionné(s); budget restant : ${displayMad(Math.max(0, budgetLeft))}.`;
+  byId("budget-status").innerHTML = `<strong>Capacité : ${state.capacity} lot(s) simultané(s) maximum</strong><br>${displayMad(totalPlanned)} planifiés (${placements.length}/${selected.length} sélectionnés); budget restant : ${displayMad(Math.max(0, budgetLeft))}.`;
   byId("budget-status").classList.toggle("warning", excluded.length > 0 || !selected.length);
   byId("ruler-end").textContent = `Mois ${state.roadmapHorizon}`;
 }

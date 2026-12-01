@@ -228,6 +228,9 @@ h3 { font-size: 13px; letter-spacing: -.01em; }
 .results-card .lot-name-cell small { display: block; max-width: 210px; margin-top: 4px; color: #71858c; font-size: 8px; font-weight: 500; line-height: 1.45; white-space: normal; }
 .results-card .selection-pill { display: inline-block; padding: 4px 6px; border-radius: 4px; color: #839197; background: #f0f3f4; font-size: 7px; white-space: nowrap; }
 .results-card .selection-pill.included { color: #287c6d; background: #e8f5f1; }
+.financial-total-npv { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 11px; padding: 11px 12px; border: 1px solid #dcece8; border-radius: 6px; color: #4b6c68; background: #f1f8f6; font-size: 9px; }
+.financial-total-npv strong { color: #147e70; font: 700 14px Manrope; }
+.portfolio-npv-note { margin: 8px 0 0; color: #7f8e93; font-size: 8px; line-height: 1.55; }
 .value-negative { color: #b54d48 !important; }
 .empty-row { padding: 20px !important; color: #94a1a5 !important; text-align: center; white-space: normal !important; }
 .results-chart-wrap { margin-top: 18px; }
